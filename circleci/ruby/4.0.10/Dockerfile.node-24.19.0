@@ -29,18 +29,18 @@
 
 FROM ruby:4.0.10-bookworm
 
-LABEL maintainer "from scratch Co.Ltd."
+LABEL maintainer="from scratch Co.Ltd."
 
 ###########################################################################
 # variables:
 ###########################################################################
 
-ENV NODE_VERSION 24.19.0
-ENV YARN_VERSION 1.22.22
+ENV NODE_VERSION=24.19.0
+ENV YARN_VERSION=1.22.22
 ENV RUBYOPT=-EUTF-8
 ENV DEBIAN_FRONTEND=noninteractive
-ENV HUB_VER 2.13.0
-ENV HUB_ARCH_TYPE linux-amd64
+ENV HUB_VER=2.13.0
+ENV HUB_ARCH_TYPE=linux-amd64
 
 ###########################################################################
 # node: 公式 node イメージ(同一 bookworm ベース)からコピー
