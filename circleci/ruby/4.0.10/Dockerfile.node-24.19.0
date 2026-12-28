@@ -11,13 +11,13 @@
 #       => fromscratch/ruby:4.0.10-node-24.19.0
 #
 # cms4th の CI 用（IMP_BD000137）。3.4.13-node-24.19.0 と同じ構成で Ruby だけ 4.0.10 にする。
-# デプロイ先の AMI（Ruby 4.0.10）と Ruby の版をそろえるため、Ruby 4 系のこのイメージを使う。
+# web の配布先は ECS のイメージ（zelda-cms4th#4156）。Ruby の版は本番の AMI（Ruby 4.0.10）と揃える。
 #
 # Node 24 にしている理由(IMP_BD000137 / IMP_BD000106): Vite 7 の engines は
 # "^20.19.0 || >=22.12.0"。アプリの .node-version と揃えて 24.19.0 にする。
 #
-# build / code_analyze / rspec_and_check / deploy_assets_to_s3 / generate_docs /
-# update_design が同一イメージ内で yarn install → bundle → rake assets:precompile
+# build / code_analyze / rspec_and_check / deploy_assets_to_s3 / generate_docs が同一イメージ内で
+# yarn install → bundle → rake assets:precompile
 # (= vite build) を続けて実行するため、Ruby と Node の両方が同じイメージに必要
 # (Node 単体イメージでは解決しない)。
 #
@@ -71,7 +71,7 @@ RUN corepack enable \
 #     graphviz    : gen_doc.sh の `dot` / `rake erd`(rails-erd) → generate_docs
 #     unzip       : aws-cli orb のインストーラ展開 / deployassets2s3.sh
 #     util-linux  : deploy_assets_to_s3 の `sudo yum install -y unzip util-linux` 相当
-#     bc / jq     : post_pr_comment.sh のカバレッジ判定 → compare_coverage
+#     bc / jq     : 現在 cms4th の CI では使っていない（確認のうえ削除を検討）
 #     xz-utils    : build ジョブの native gem ビルド
 ###########################################################################
 
